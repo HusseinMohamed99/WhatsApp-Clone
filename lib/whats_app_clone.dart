@@ -26,13 +26,21 @@ class WhatsAppClone extends StatelessWidget {
             builder: (context, state) {
               final themeCubit = context.read<ChangeThemingCubit>();
 
+              // Build both themes (can be moved to DI to avoid rebuilding)
+              final light = buildLightTheming(
+                textTheme: themeCubit.lightTextTheme,
+              );
+              final dark = buildDarkTheming(
+                textTheme: themeCubit.darkTextTheme,
+              );
+
               return MaterialApp(
                 debugShowCheckedModeBanner: false,
                 title: 'WhatsApp Clone',
-                theme: buildLightTheming(textTheme: themeCubit.lightTextTheme),
-                darkTheme: buildDarkTheming(
-                  textTheme: themeCubit.darkTextTheme,
-                ),
+                theme: light,
+                darkTheme: dark,
+                themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+
                 onGenerateRoute: AppRouters().generateRoute,
                 initialRoute: Routes.homeLayout,
                 builder: (context, child) => MediaQuery(

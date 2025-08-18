@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp_clone/core/di/dependency_injection.dart';
+import 'package:whatsapp_clone/core/helpers/dimensions/dimensions.dart';
+import 'package:whatsapp_clone/core/helpers/responsive/spacing.dart';
+import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
+import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 import 'package:whatsapp_clone/features/updates/ui/widgets/channel_tile.dart';
 import 'package:whatsapp_clone/features/updates/ui/widgets/status_stories_bar.dart';
 
@@ -9,17 +14,27 @@ class UpdatesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final channels = _mockChannels;
+    final isDarkMode = getIt<ChangeThemingCubit>().state.isDarkMode;
 
     return Scaffold(
       appBar: AppBar(
-        centerTitle: false,
-        title: const Text('Updates'),
-        elevation: .4,
-        actions: const [
-          Icon(Icons.search),
-          SizedBox(width: 12),
-          Icon(Icons.more_vert),
-          SizedBox(width: 8),
+        title: Text(
+          'Updates',
+          style: TextStyle(
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+          ),
+        ),
+        actions: [
+          Icon(
+            Icons.search,
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+          ),
+          horizontalSpacing(kSpacingMedium),
+          Icon(
+            Icons.more_vert,
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+          ),
+          horizontalSpacing(kSpacingSmall),
         ],
       ),
       floatingActionButton: Column(
@@ -29,44 +44,44 @@ class UpdatesPage extends StatelessWidget {
           Container(
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: isDarkMode
+                  ? ColorManager.darkGrayColor
+                  : ColorManager.secondWhite,
               borderRadius: BorderRadius.circular(16),
-              boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(.1), blurRadius: 8),
-              ],
             ),
-            child: IconButton(icon: const Icon(Icons.edit), onPressed: () {}),
+            child: IconButton(
+              color: isDarkMode
+                  ? ColorManager.mainWhite
+                  : ColorManager.mainBlack,
+
+              icon: const Icon(Icons.edit),
+              onPressed: () {},
+            ),
           ),
           FloatingActionButton(
             onPressed: () {},
             backgroundColor: const Color(0xFF25D366),
-            child: const Icon(Icons.photo_camera),
+            child: const Icon(Icons.camera_alt_outlined),
           ),
         ],
       ),
       body: ListView(
         children: [
-          const SizedBox(height: 12),
+          verticalSpacing(kSpacingMedium),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text(
-              'Status',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            ),
+            child: Text('Status', style: TextStyle(fontSize: 18)),
           ),
-          const SizedBox(height: 8),
+          verticalSpacing(kSpacingSmall),
           const StatusStoriesBar(), // horizontal stories
-          const SizedBox(height: 16),
+          verticalSpacing(kSpacingDefault),
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text(
-              'Channels',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            ),
+            child: Text('Channels', style: TextStyle(fontSize: 16)),
           ),
-          const SizedBox(height: 8),
+          verticalSpacing(kSpacingSmall),
           ...channels.map((c) => ChannelTile(data: c)),
-          const SizedBox(height: 16),
+          verticalSpacing(kSpacingDefault),
         ],
       ),
     );

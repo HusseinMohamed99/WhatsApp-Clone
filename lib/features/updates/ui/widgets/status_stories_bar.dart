@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
+import 'package:whatsapp_clone/core/widgets/images/custom_smart_circle_avatar.dart';
 
 /// Horizontal stories bar like WhatsApp Status (UI-only)
 class StatusStoriesBar extends StatelessWidget {
@@ -8,12 +11,12 @@ class StatusStoriesBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = _stories;
     return SizedBox(
-      height: 110,
+      height: 130.h,
       child: ListView.separated(
         padding: const EdgeInsets.symmetric(horizontal: 16),
         scrollDirection: Axis.horizontal,
         itemCount: items.length,
-        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        separatorBuilder: (_, _) => const SizedBox(width: 10),
         itemBuilder: (_, i) => _StoryCard(data: items[i]),
       ),
     );
@@ -30,21 +33,22 @@ class _StoryCard extends StatelessWidget {
       children: [
         // Rounded rectangle with avatar at top-left (WhatsApp style)
         Container(
-          width: 70,
-          height: 88,
+          width: 80,
+          height: 130.h,
           decoration: BoxDecoration(
-            color: Colors.black12.withOpacity(.06),
+            color: Colors.black12,
             borderRadius: BorderRadius.circular(16),
+            image: DecorationImage(
+              image: NetworkImage(data.image),
+              fit: BoxFit.fill,
+            ),
           ),
           child: Stack(
             children: [
               Positioned(
                 left: 8,
                 top: 8,
-                child: CircleAvatar(
-                  radius: 16,
-                  backgroundImage: NetworkImage(data.avatarUrl),
-                ),
+                child: SmartCircleAvatar(image: data.avatarUrl, radius: 16),
               ),
               // green plus for "Add status"
               if (data.isMe)
@@ -61,17 +65,25 @@ class _StoryCard extends StatelessWidget {
                     child: const Icon(Icons.add, size: 14, color: Colors.white),
                   ),
                 ),
+              Positioned(
+                bottom: 8,
+                left: 8,
+                right: 8,
+                child: SizedBox(
+                  width: 70,
+                  child: Text(
+                    data.title,
+                    maxLines: 2,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: ColorManager.mainWhite,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+              ),
             ],
-          ),
-        ),
-        const SizedBox(height: 6),
-        SizedBox(
-          width: 70,
-          child: Text(
-            data.title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.center,
           ),
         ),
       ],
@@ -80,15 +92,36 @@ class _StoryCard extends StatelessWidget {
 }
 
 class _Story {
-  final String title, avatarUrl;
+  _Story(this.title, this.avatarUrl, this.image, {this.isMe = false});
+  final String title, avatarUrl, image;
   final bool isMe;
-  _Story(this.title, this.avatarUrl, {this.isMe = false});
 }
 
 final _stories = <_Story>[
-  _Story('Add status', 'https://i.pravatar.cc/100?img=13', isMe: true),
-  _Story('MariamElsayed', 'https://i.pravatar.cc/100?img=28'),
-  _Story('Ahmed Mesbah', 'https://i.pravatar.cc/100?img=15'),
-  _Story('Ahmed سند', 'https://i.pravatar.cc/100?img=20'),
-  _Story('B...', 'https://i.pravatar.cc/100?img=1'),
+  _Story(
+    'Add status',
+    'https://i.pravatar.cc/100?img=13',
+    'https://i.pravatar.cc/100?img=33',
+    isMe: true,
+  ),
+  _Story(
+    'MariamElsayed',
+    'https://i.pravatar.cc/100?img=28',
+    'https://i.pravatar.cc/100?img=22',
+  ),
+  _Story(
+    'Ahmed Mesbah',
+    'https://i.pravatar.cc/100?img=15',
+    'https://i.pravatar.cc/100?img=54',
+  ),
+  _Story(
+    'Ahmed Mohamed',
+    'https://i.pravatar.cc/100?img=20',
+    'https://i.pravatar.cc/100?img=30',
+  ),
+  _Story(
+    'Mohamed Ali',
+    'https://i.pravatar.cc/100?img=1',
+    'https://i.pravatar.cc/100?img=17',
+  ),
 ];

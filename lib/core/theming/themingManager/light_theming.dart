@@ -3,14 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 
 ThemeData buildLightTheming({required TextTheme textTheme}) {
-
   return ThemeData(
     scaffoldBackgroundColor: ColorManager.mainWhite,
 
     appBarTheme: const AppBarTheme(
       backgroundColor: ColorManager.mainWhite,
       elevation: 0,
-      centerTitle: true,
+      centerTitle: false,
       systemOverlayStyle: SystemUiOverlayStyle(
         statusBarColor: ColorManager.mainWhite,
         statusBarIconBrightness: Brightness.dark,
