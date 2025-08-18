@@ -1,4 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:whatsapp_clone/core/di/dependency_injection.dart';
+import 'package:whatsapp_clone/core/helpers/dimensions/dimensions.dart';
+import 'package:whatsapp_clone/core/helpers/responsive/spacing.dart';
+import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
+import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
+import 'package:whatsapp_clone/features/Chat/data/model/chat_item.dart';
 import 'package:whatsapp_clone/features/Chat/ui/widgets/chat_tile.dart';
 import 'package:whatsapp_clone/features/Chat/ui/widgets/search_capsule.dart';
 
@@ -8,44 +14,65 @@ class ChatsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = _mockChats; // static list for layout only
-
+    final items = mockChats;
+    final isDarkMode = getIt<ChangeThemingCubit>().state.isDarkMode;
     return Scaffold(
       appBar: AppBar(
         // WhatsApp brand title
-        title: const Text(
+        title: Text(
           'WhatsApp',
           style: TextStyle(
             fontWeight: FontWeight.w800,
-            color: Color(0xFF128C7E),
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.waGreen,
           ),
         ),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
-        elevation: .4,
-        actions: const [
-          Icon(Icons.camera_alt_outlined),
-          SizedBox(width: 12),
-          Icon(Icons.more_vert),
-          SizedBox(width: 8),
+        actions: [
+          Icon(
+            Icons.camera_alt_outlined,
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+          ),
+          horizontalSpacing(kSpacingMedium),
+          Icon(
+            Icons.more_vert,
+            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+          ),
+          horizontalSpacing(kSpacingSmall),
         ],
       ),
       floatingActionButton: FloatingActionButton(
         // Plus bubble (UI-only)
-        backgroundColor: const Color(0xFF25D366),
+        backgroundColor: ColorManager.waGreen,
         onPressed: () {},
-        child: const Icon(Icons.add),
+        child: Icon(
+          Icons.add,
+          color: isDarkMode ? ColorManager.mainBlack : ColorManager.mainWhite,
+        ),
       ),
+
       body: Column(
         children: [
-          const SearchCapsule(hint: 'Ask Meta AI or Search'),
-          const Divider(height: 0),
+          SearchCapsule(
+            hint: 'Ask Meta AI or Search',
+            color: isDarkMode
+                ? ColorManager.lightGrayColor
+                : ColorManager.grayColor,
+            backgroundColor: isDarkMode
+                ? ColorManager.darkGrayColor
+                : ColorManager.secondWhite,
+          ),
+
+          verticalSpacing(kSpacingMedium),
           Expanded(
             // Chat list mimicking screenshot
             child: ListView.separated(
               itemCount: items.length,
-              separatorBuilder: (_, _) => const Divider(height: 0),
-              itemBuilder: (_, i) => ChatTile(item: items[i]),
+              separatorBuilder: (_, _) => verticalSpacing(0),
+              itemBuilder: (_, i) => ChatTile(
+                item: items[i],
+                color: isDarkMode
+                    ? ColorManager.grayColor
+                    : ColorManager.mainBlack,
+              ),
             ),
           ),
         ],
@@ -53,78 +80,3 @@ class ChatsPage extends StatelessWidget {
     );
   }
 }
-
-/// Simple data holder for UI-only
-class ChatUiItem {
-  final String name, subtitle, date;
-  final String? avatarUrl; // null -> letter avatar
-  final String? letter;
-  final Color? letterBg;
-  final int unread;
-  ChatUiItem({
-    required this.name,
-    required this.subtitle,
-    required this.date,
-    this.avatarUrl,
-    this.letter,
-    this.letterBg,
-    this.unread = 0,
-  });
-}
-
-// Matches your screenshot roughly
-final _mockChats = <ChatUiItem>[
-  ChatUiItem(
-    name: '+20 12 76591773',
-    subtitle: 'ان شاء الله',
-    date: '14/08/2025',
-    avatarUrl: 'https://i.pravatar.cc/100?img=68',
-  ),
-  ChatUiItem(
-    name: 'WhatsApp',
-    subtitle: '📹 New: Add multiple photos to a status with lay…',
-    date: '14/08/2025',
-    avatarUrl:
-        'https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg',
-    unread: 6,
-  ),
-  ChatUiItem(
-    name: 'Vodafone',
-    subtitle: '📹 Video',
-    date: '28/07/2025',
-    avatarUrl: 'https://i.pravatar.cc/100?img=11',
-  ),
-  ChatUiItem(
-    name: '+971 50 534 4683',
-    subtitle: '✅ JSON file or CSV او هيكون',
-    date: '20/07/2025',
-    letter: 'N',
-    letterBg: const Color(0xFFE8E2FF),
-  ),
-  ChatUiItem(
-    name: '+20 12 72165108',
-    subtitle: '+20 12 72165108 reacted 👍🏼 to "مفيش مشكلة هيتحدد مع…',
-    date: '07/05/2025',
-    avatarUrl: 'https://i.pravatar.cc/100?img=14',
-  ),
-  ChatUiItem(
-    name: 'Nabo',
-    subtitle: '✅  0:19',
-    date: '28/04/2025',
-    letter: 'N',
-    letterBg: const Color(0xFFF1F1F1),
-  ),
-  ChatUiItem(
-    name: '+20 10 97162054',
-    subtitle: "Dear Hussein, I'm thrilled to inform you that you h…",
-    date: '24/03/2025',
-    letter: 'M',
-    letterBg: const Color(0xFFD6F3EB),
-  ),
-  ChatUiItem(
-    name: '+20 11 13693876',
-    subtitle: '✅ جديد  ... هنتكلميني يوم الاتنين نحدد معاد',
-    date: '27/02/2025',
-    avatarUrl: 'https://i.pravatar.cc/100?img=22',
-  ),
-];

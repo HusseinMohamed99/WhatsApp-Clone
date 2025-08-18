@@ -3,12 +3,13 @@ import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
 import 'package:whatsapp_clone/core/theming/styleManager/text_style.dart';
 import 'package:whatsapp_clone/core/theming/themingManager/dark_theming.dart';
 import 'package:whatsapp_clone/core/theming/themingManager/light_theming.dart';
-
+import 'package:whatsapp_clone/features/Home/logic/navigation_cubit.dart';
 final getIt = GetIt.instance;
 
 /// Entry point to initialize all dependencies in the app
 void setupGetIt({required bool isDarkMode}) {
-  _registerThemingModule(isDarkMode);
+  _registerThemingModule(isDarkMode); // theming module
+  _registerNavigationModule(); // NEW: navigation module
 }
 
 /// Registers theming logic and configuration
@@ -30,5 +31,12 @@ void _registerThemingModule(bool isDarkMode) {
         isDarkMode: isDarkMode,
       ),
     );
+  }
+}
+
+/// Registers bottom navigation state management (Cubit)
+void _registerNavigationModule() {
+  if (!getIt.isRegistered<NavigationCubit>()) {
+    getIt.registerLazySingleton<NavigationCubit>(NavigationCubit.new);
   }
 }

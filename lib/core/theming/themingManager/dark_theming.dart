@@ -2,41 +2,44 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 
-/// Builds the dark theme for the app, customizing colors,
-///  fonts, and UI overlays.
-/// [textTheme] is the TextTheme to apply throughout
-/// the app (supports dynamic theming).
 ThemeData buildDarkTheming({required TextTheme textTheme}) {
   return ThemeData(
+    scaffoldBackgroundColor: ColorManager.scafolldColorDark,
 
-    // Set scaffold background to primary dark color.
-    scaffoldBackgroundColor: ColorManager.mainBlack,
-
-    // Configure the AppBar appearance and system overlays.
     appBarTheme: const AppBarTheme(
-      backgroundColor: ColorManager.mainBlack,
+      backgroundColor: ColorManager.scafolldColorDark,
       elevation: 0,
-      centerTitle: true,
+      centerTitle: false,
       systemOverlayStyle: SystemUiOverlayStyle(
-        statusBarColor: ColorManager.textBlackColor,
+        statusBarColor: ColorManager.scafolldColorDark,
         statusBarIconBrightness: Brightness.light,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: ColorManager.mainBlack,
+        systemNavigationBarColor: ColorManager.scafolldColorDark,
       ),
     ),
 
-    // Generate a color scheme seeded by mainBlack for consistent colors.
     colorScheme: ColorScheme.fromSeed(
-      seedColor: ColorManager.mainBlack,
+      seedColor: ColorManager.scafolldColorDark,
       brightness: Brightness.dark,
     ),
 
-    // Apply the passed TextTheme.
     textTheme: textTheme,
 
-    // Customize bottom navigation bar appearance.
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-      backgroundColor: ColorManager.textBlackColor,
+      backgroundColor: ColorManager.scafolldColorDark,
+      selectedItemColor: ColorManager.mainWhite,
+      selectedIconTheme: IconThemeData(color: ColorManager.mainWhite),
+      unselectedItemColor: ColorManager.mainWhite,
+      unselectedIconTheme: IconThemeData(color: ColorManager.mainWhite),
+
+      // ✅ بدل selected/unselectedFontSize
+      selectedLabelStyle: TextStyle(fontSize: 12),
+      unselectedLabelStyle: TextStyle(fontSize: 12),
+
+      showSelectedLabels: true,
+      showUnselectedLabels: true,
+      elevation: 0,
+      type: BottomNavigationBarType.fixed,
     ),
   );
 }

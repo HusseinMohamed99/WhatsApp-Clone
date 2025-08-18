@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:whatsapp_clone/core/di/dependency_injection.dart';
 import 'package:whatsapp_clone/core/widgets/navBar/bottom_nav.dart';
 import 'package:whatsapp_clone/features/Chat/ui/chats_view.dart';
+import 'package:whatsapp_clone/features/Home/logic/navigation_cubit.dart';
 import 'package:whatsapp_clone/features/updates/ui/updates_view.dart';
 
-
-/// Root layout with bottom navigation only (UI-only)
-class HomeLayout extends StatefulWidget {
+class HomeLayout extends StatelessWidget {
   const HomeLayout({super.key});
 
-  @override
-  State<HomeLayout> createState() => _HomeLayoutState();
-}
-
-class _HomeLayoutState extends State<HomeLayout> {
-  int _index = 0;
-
-  // Pages for each tab (UI-only)
-  final _pages = const [
+  static const List<Widget> _pages = <Widget>[
     ChatsPage(),
     UpdatesPage(),
     Center(child: Text('Communities (UI-only)')),
@@ -25,13 +18,19 @@ class _HomeLayoutState extends State<HomeLayout> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      // Render current page
-      body: _pages[_index],
-      // WhatsApp-like bottom nav (static)
-      bottomNavigationBar: BottomNav(
-        currentIndex: _index,
-        onChanged: (i) => setState(() => _index = i),
+    return BlocProvider.value(
+      // Provide the DI-managed cubit instance to keep state across routes
+      value: getIt<NavigationCubit>(),
+      child: BlocBuilder<NavigationCubit, int>(
+        builder: (context, currentIndex) {
+          return Scaffold(
+            body: IndexedStack(index: currentIndex, children: _pages),
+            bottomNavigationBar: BottomNav(
+              currentIndex: currentIndex,
+              onChanged: (i) => context.read<NavigationCubit>().setTab(i),
+            ),
+          );
+        },
       ),
     );
   }

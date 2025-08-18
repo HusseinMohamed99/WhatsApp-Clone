@@ -2,17 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 
-/// Builds the light theme for the app, customizing colors,
-///  fonts, and system UI overlays.
-/// [textTheme] is the TextTheme to apply throughout
-///  the app (supports dynamic theming).
 ThemeData buildLightTheming({required TextTheme textTheme}) {
-  return ThemeData(
 
-    // Set scaffold background to pure white.
+  return ThemeData(
     scaffoldBackgroundColor: ColorManager.mainWhite,
 
-    // Configure the AppBar appearance and system overlays.
     appBarTheme: const AppBarTheme(
       backgroundColor: ColorManager.mainWhite,
       elevation: 0,
@@ -25,15 +19,25 @@ ThemeData buildLightTheming({required TextTheme textTheme}) {
       ),
     ),
 
-    // Generate a color scheme seeded by primaryBlue for consistent colors.
     colorScheme: ColorScheme.fromSeed(seedColor: ColorManager.mainBlue),
 
-    // Apply the passed TextTheme.
     textTheme: textTheme,
 
-    // Customize bottom navigation bar appearance.
     bottomNavigationBarTheme: const BottomNavigationBarThemeData(
       backgroundColor: ColorManager.mainWhite,
+      selectedItemColor: ColorManager.waGreen,
+      selectedIconTheme: IconThemeData(color: ColorManager.waGreen),
+      unselectedItemColor: ColorManager.waGray,
+      unselectedIconTheme: IconThemeData(color: ColorManager.waGray),
+
+      // ✅ بدل selected/unselectedFontSize
+      selectedLabelStyle: TextStyle(fontSize: 12),
+      unselectedLabelStyle: TextStyle(fontSize: 12),
+
+      showSelectedLabels: true,
+      showUnselectedLabels: true,
+      elevation: 0,
+      type: BottomNavigationBarType.fixed,
     ),
   );
 }
