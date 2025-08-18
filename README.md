@@ -63,11 +63,14 @@ widget/bottom_nav.dart
 
    flutter run
 
+📸 Video
+
+https://github.com/user-attachments/assets/84dd071b-a921-4fb9-9bde-f90fd34d7bcd
+
+
 📸 Screenshots
 
 # Chats Screen
-
-https://github.com/user-attachments/assets/84dd071b-a921-4fb9-9bde-f90fd34d7bcd
 
 ![Screenshot_2025-08-18-22-07-10-189_com example whatsapp_clone](https://github.com/user-attachments/assets/d1fc6b52-3a40-4925-bfce-5211cfa5f888)
 ![Screenshot_2025-08-18-22-07-38-593_com example whatsapp_clone](https://github.com/user-attachments/assets/9dbc08fd-bbad-46e0-b3c2-161d697671cd)
