@@ -6,6 +6,7 @@ import 'package:whatsapp_clone/core/helpers/adaptive/adaptive_layout.dart';
 import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
 import 'package:whatsapp_clone/core/logic/theming/change_theming_state.dart';
 import 'package:whatsapp_clone/core/routing/app_router.dart';
+import 'package:whatsapp_clone/core/routing/routes.dart';
 import 'package:whatsapp_clone/core/theming/themingManager/dark_theming.dart';
 import 'package:whatsapp_clone/core/theming/themingManager/light_theming.dart';
 
@@ -32,9 +33,8 @@ class WhatsAppClone extends StatelessWidget {
                 darkTheme: buildDarkTheming(
                   textTheme: themeCubit.darkTextTheme,
                 ),
-                themeMode: state.isDarkMode ? ThemeMode.dark : ThemeMode.light,
                 onGenerateRoute: AppRouters().generateRoute,
-                initialRoute: '/',
+                initialRoute: Routes.homeLayout,
                 builder: (context, child) => MediaQuery(
                   data: MediaQuery.of(
                     context,
