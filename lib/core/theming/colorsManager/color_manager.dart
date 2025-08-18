@@ -6,4 +6,5 @@ class ColorManager {
   static const Color textBlackColor = Color(0xFF1F1E1E);
   static const Color mainBlack = Color(0xFF000000);
   static const Color mainBlue = Color(0xFF2132B2);
+  static const Color mainWhite = Color(0xFFFFFFFF);
 }

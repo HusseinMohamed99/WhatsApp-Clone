@@ -10,7 +10,6 @@ analyzer:
   exclude:
     - "build/**"
     - "**/*.g.dart"
-    - "**/*.freezed.dart"
     - "**/*.pb.dart"  
     - "lib/generated/**"
     - "lib/l10n/**.arb"  

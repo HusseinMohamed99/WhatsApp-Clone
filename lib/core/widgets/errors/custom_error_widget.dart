@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:whatsapp_clone/core/helpers/dimensions/dimensions.dart';
+import 'package:whatsapp_clone/core/helpers/extensions/theming_extension.dart';
 import 'package:whatsapp_clone/core/helpers/extensions/widget_extension.dart';
 import 'package:whatsapp_clone/core/helpers/responsive/spacing.dart';
-import 'package:whatsapp_clone/core/theming/styleManager/text_style.dart';
 
 /// A customizable widget to display error messages centered on screen.
 /// Supports adaptive theming, text style overrides, and retry callback.
@@ -30,8 +30,8 @@ class CustomErrorTextWidget extends StatelessWidget {
             Text(
               errorMessage,
               textAlign: textAlign,
-              style: textStyle ?? AppTextStyleManager.semibold16(context),
-            ),
+              style: textStyle ?? context.headlineSmall),
+            
             if (onRetry != null) ...[
               verticalSpacing(kSpacingMedium),
               GestureDetector(
@@ -43,7 +43,7 @@ class CustomErrorTextWidget extends StatelessWidget {
                     horizontalSpacing(kSpacingSmaller),
                     Text(
                       'Try Again',
-                      style: AppTextStyleManager.semiBold14(context),
+                      style: context.titleMedium,
                     ),
                   ],
                 ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:whatsapp_clone/core/helpers/extensions/theming_extension.dart';
 import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
-import 'package:whatsapp_clone/core/theming/styleManager/text_style.dart';
 
 extension SnackBarExtension on BuildContext {
   /// Displays a [SnackBar] with consistent styling.
@@ -21,15 +20,7 @@ extension SnackBarExtension on BuildContext {
         behavior: SnackBarBehavior.floating,
         duration: duration,
         backgroundColor: backgroundColor ?? ColorManager.accentBlueColor,
-        content: Text(
-          message,
-          style:
-              textStyle ??
-              AppTextStyleManager.semiBold14(
-                this,
-                color: ColorManager.mainBlue,
-              ),
-        ),
+        content: Text(message, style: textStyle ?? titleMedium),
       ),
     );
   }
