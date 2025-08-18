@@ -63,11 +63,11 @@ widget/bottom_nav.dart
 
    flutter run
 
-## 📸 Demo Video
+## 📽️ Demo Video
 
 [![Watch the Demo](https://img.shields.io/badge/Watch-Demo-green?logo=flutter)](https://github.com/user-attachments/assets/84dd071b-a921-4fb9-9bde-f90fd34d7bcd)
 
-📸 Screenshots
+## 📸 Screenshots
 
 ### Chats Screen
 
