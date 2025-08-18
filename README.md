@@ -67,22 +67,25 @@ widget/bottom_nav.dart
 
 https://github.com/user-attachments/assets/84dd071b-a921-4fb9-9bde-f90fd34d7bcd
 
-
 📸 Screenshots
 
+
 # Chats Screen
+
 
 ![Screenshot_2025-08-18-22-07-10-189_com example whatsapp_clone](https://github.com/user-attachments/assets/d1fc6b52-3a40-4925-bfce-5211cfa5f888)
 ![Screenshot_2025-08-18-22-07-38-593_com example whatsapp_clone](https://github.com/user-attachments/assets/9dbc08fd-bbad-46e0-b3c2-161d697671cd)
 
 
-
 # Stories Screen
+
 
 ![Screenshot_2025-08-18-22-07-44-095_com example whatsapp_clone](https://github.com/user-attachments/assets/03955c80-790c-41eb-8ce8-cca5e0c303e3)
 ![Screenshot_2025-08-18-22-07-18-155_com example whatsapp_clone](https://github.com/user-attachments/assets/bb4a13e8-c608-424d-a566-5fa8fac9dd4b)
 
+
 # Chat Details Screen
+
 
 ![Screenshot_2025-08-18-22-07-33-381_com example whatsapp_clone](https://github.com/user-attachments/assets/70bd12d7-b64d-4d4b-9edc-896c79c08984)
 ![Screenshot_2025-08-18-22-07-22-873_com example whatsapp_clone](https://github.com/user-attachments/assets/7e7bb9de-3d56-4eac-aa38-ba5831e6c930)
