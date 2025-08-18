@@ -1,77 +1,63 @@
 import 'package:flutter/material.dart';
-import 'package:whatsapp_clone/core/di/dependency_injection.dart';
 import 'package:whatsapp_clone/core/helpers/dimensions/dimensions.dart';
 import 'package:whatsapp_clone/core/helpers/responsive/spacing.dart';
-import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
-import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 import 'package:whatsapp_clone/features/Chat/data/model/chat_item.dart';
 import 'package:whatsapp_clone/features/Chat/ui/widgets/chat_tile.dart';
 import 'package:whatsapp_clone/features/Chat/ui/widgets/search_capsule.dart';
 
-/// Chats screen layout (UI-only)
+/// Chats screen layout (UI-only, fully theme-driven)
 class ChatsPage extends StatelessWidget {
   const ChatsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final items = mockChats;
-    final isDarkMode = getIt<ChangeThemingCubit>().state.isDarkMode;
+
     return Scaffold(
       appBar: AppBar(
-        // WhatsApp brand title
+        // Title & icon colors come from AppBarTheme / colorScheme by default
         title: Text(
           'WhatsApp',
-          style: TextStyle(
+          // Prefer themed text style; you can customize in AppBarTheme
+          style: theme.textTheme.titleLarge?.copyWith(
             fontWeight: FontWeight.w800,
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.waGreen,
+            color: theme.appBarTheme.titleTextStyle?.color ?? scheme.primary,
           ),
         ),
         actions: [
           Icon(
             Icons.camera_alt_outlined,
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+            color: theme.appBarTheme.iconTheme?.color,
           ),
           horizontalSpacing(kSpacingMedium),
-          Icon(
-            Icons.more_vert,
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
-          ),
+          Icon(Icons.more_vert, color: theme.appBarTheme.iconTheme?.color),
           horizontalSpacing(kSpacingSmall),
         ],
       ),
+
       floatingActionButton: FloatingActionButton(
-        // Plus bubble (UI-only)
-        backgroundColor: ColorManager.waGreen,
+        heroTag: 'chat-fab',
         onPressed: () {},
-        child: Icon(
-          Icons.add,
-          color: isDarkMode ? ColorManager.mainBlack : ColorManager.mainWhite,
-        ),
+        // Colors controlled by FloatingActionButtonTheme in ThemeData
+        child: const Icon(Icons.add),
       ),
 
       body: Column(
         children: [
-          SearchCapsule(
-            hint: 'Ask Meta AI or Search',
-            color: isDarkMode
-                ? ColorManager.lightGrayColor
-                : ColorManager.grayColor,
-            backgroundColor: isDarkMode
-                ? ColorManager.darkGrayColor
-                : ColorManager.secondWhite,
-          ),
-
+          // Themed search capsule
+          const SearchCapsule(hint: 'Ask Meta AI or Search'),
           verticalSpacing(kSpacingMedium),
+
           Expanded(
-            // Chat list mimicking screenshot
             child: ListView.separated(
               itemCount: items.length,
               separatorBuilder: (_, _) => verticalSpacing(0),
               itemBuilder: (_, i) => ChatTile(
                 item: items[i],
-                color: isDarkMode
-                    ? ColorManager.grayColor
-                    : ColorManager.mainBlack,
+                // Pass only semantic colors from scheme/textTheme where needed
+                color: scheme.onSurface, // Example: text/icon color that adapts
               ),
             ),
           ),

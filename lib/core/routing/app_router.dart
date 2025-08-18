@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:whatsapp_clone/core/routing/routes.dart';
-import 'package:whatsapp_clone/core/widgets/errors/custom_error_widget.dart';
+import 'package:whatsapp_clone/features/Chat_Details/ui/chat_details_view.dart';
 import 'package:whatsapp_clone/features/Home/ui/home_layout.dart';
 
 class AppRouters {
@@ -10,28 +10,12 @@ class AppRouters {
     switch (settings.name) {
       case Routes.homeLayout:
         return MaterialPageRoute(builder: (_) => const HomeLayout());
-      // case Routes.singleUserDetailsView:
-      //   final id = settings.arguments as int?;
-      //   if (id == null) {
-      //     return _errorRoute();
-      //   }
-      //   return MaterialPageRoute(
-      //     builder: (_) => BlocProvider(
-      //       create: (_) => getIt<UserDetailsCubit>()..load(id),
-      //       child: UserDetailsPage(userId: id),
-      //     ),
-      //   );
+
+      case Routes.chatDetailsView:
+        return MaterialPageRoute(builder: (_) => const ChatDetailsView());
 
       default:
         return null;
     }
-  }
-
-  Route<dynamic> _errorRoute() {
-    return MaterialPageRoute(
-      builder: (_) => const CustomErrorTextWidget(
-        errorMessage: 'Page not found or invalid arguments',
-      ),
-    );
   }
 }

@@ -1,86 +1,110 @@
 import 'package:flutter/material.dart';
-import 'package:whatsapp_clone/core/di/dependency_injection.dart';
 import 'package:whatsapp_clone/core/helpers/dimensions/dimensions.dart';
 import 'package:whatsapp_clone/core/helpers/responsive/spacing.dart';
-import 'package:whatsapp_clone/core/logic/theming/change_theming_cubit.dart';
-import 'package:whatsapp_clone/core/theming/colorsManager/color_manager.dart';
 import 'package:whatsapp_clone/features/updates/ui/widgets/channel_tile.dart';
 import 'package:whatsapp_clone/features/updates/ui/widgets/status_stories_bar.dart';
 
-/// Updates page: Status stories + Channels list (UI-only)
+/// Updates page: Status stories + Channels list (UI-only, fully theme-driven)
 class UpdatesPage extends StatelessWidget {
   const UpdatesPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Pull theme & color scheme to avoid manual dark/light branching
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final textTheme = theme.textTheme;
+
     final channels = _mockChannels;
-    final isDarkMode = getIt<ChangeThemingCubit>().state.isDarkMode;
 
     return Scaffold(
       appBar: AppBar(
+        // Title color comes from AppBarTheme/foregroundColor by default
         title: Text(
           'Updates',
-          style: TextStyle(
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
-          ),
+          // Prefer themed text style; color resolves via AppBarTheme
+          style:
+              theme.appBarTheme.titleTextStyle ??
+              textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
         ),
         actions: [
+          // Icons respect AppBarTheme.iconTheme; fallback to onSurface for safety
           Icon(
             Icons.search,
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+            color: theme.appBarTheme.iconTheme?.color ?? scheme.onSurface,
           ),
           horizontalSpacing(kSpacingMedium),
           Icon(
             Icons.more_vert,
-            color: isDarkMode ? ColorManager.mainWhite : ColorManager.mainBlack,
+            color: theme.appBarTheme.iconTheme?.color ?? scheme.onSurface,
           ),
           horizontalSpacing(kSpacingSmall),
         ],
       ),
+
       floatingActionButton: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          // small pencil bubble (UI-only)
+          // Small pencil bubble above the FAB (UI-only)
           Container(
             margin: const EdgeInsets.only(bottom: 12),
             decoration: BoxDecoration(
-              color: isDarkMode
-                  ? ColorManager.darkGrayColor
-                  : ColorManager.secondWhite,
+              // Use surfaceVariant for subtle container that adapts to theme
+              color: scheme.surfaceContainerHighest,
               borderRadius: BorderRadius.circular(16),
             ),
             child: IconButton(
-              color: isDarkMode
-                  ? ColorManager.mainWhite
-                  : ColorManager.mainBlack,
-
+              // Icon color uses onSurfaceVariant for proper contrast
+              color: scheme.onSurfaceVariant,
               icon: const Icon(Icons.edit),
               onPressed: () {},
+              tooltip: 'New Status',
             ),
           ),
+
+          // Main camera FAB; colors controlled via FloatingActionButtonTheme in ThemeData
           FloatingActionButton(
             onPressed: () {},
-            backgroundColor: const Color(0xFF25D366),
             child: const Icon(Icons.camera_alt_outlined),
           ),
         ],
       ),
+
       body: ListView(
         children: [
           verticalSpacing(kSpacingMedium),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text('Status', style: TextStyle(fontSize: 18)),
+
+          // Section title "Status" using themed text (adapts to dark/light)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Text(
+              'Status',
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
+
           verticalSpacing(kSpacingSmall),
           const StatusStoriesBar(), // horizontal stories
           verticalSpacing(kSpacingDefault),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16.0),
-            child: Text('Channels', style: TextStyle(fontSize: 16)),
+
+          // Section title "Channels"
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Text(
+              'Channels',
+              style: textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
+
           verticalSpacing(kSpacingSmall),
+
+          // Channels list — each tile should read colors from Theme internally
           ...channels.map((c) => ChannelTile(data: c)),
+
           verticalSpacing(kSpacingDefault),
         ],
       ),

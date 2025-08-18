@@ -12,8 +12,8 @@ class HomeLayout extends StatelessWidget {
   static const List<Widget> _pages = <Widget>[
     ChatsPage(),
     UpdatesPage(),
-    Center(child: Text('Communities (UI-only)')),
-    Center(child: Text('Calls (UI-only)')),
+    Center(child: Text('Communities (Comming Soon 🆕)')),
+    Center(child: Text('Calls (Comming Soon 🆕)')),
   ];
 
   @override
